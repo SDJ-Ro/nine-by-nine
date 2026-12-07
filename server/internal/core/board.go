@@ -44,7 +44,7 @@ func (b Board) Get(row, col int) (uint8, error) {
 	if !inRange(row, col) {
 		return 0, fmt.Errorf("cell (%d, %d) out of range: rows and columns run from 0 to 8", row, col)
 	}
-	i:=index(row, col)
+	i := index(row, col)
 	return b.cells[i], nil
 }
 
@@ -53,39 +53,43 @@ func (b *Board) Set(row, col int, v uint8) error {
 		return fmt.Errorf("cell (%d, %d) out of range: rows and columns run from 0 to 8", row, col)
 	}
 
-	i:=cellAddress(row, col)
+	if v > 9 {
+		return fmt.Errorf("value %d out of range: must be 0 to 9", v)
+	}
+	
+	i := index(row, col)
 	b.cells[i] = v
 	return nil
 }
 
 func (b Board) String() string {
-	out:=make([]byte, 81)
-	for i, v:= range b.cells {
+	out := make([]byte, 81)
+	for i, v := range b.cells {
 		out[i] = '0' + v
 	}
 	return string(out)
 }
 
-func (b Board) Grid() {
+func (b Board) Grid() string {
 	var sb strings.Builder
 
-	for row:=0; row<9; row++ {
-		if row >0 && row%3==0 {
+	for row := 0; row < 9; row++ {
+		if row > 0 && row%3 == 0 {
 			sb.WriteString("------+-------+------\n")
 		}
-		for col:=0; col<9; col++ {
-			if col>0 && col%3==0 {
+		for col := 0; col < 9; col++ {
+			if col > 0 && col%3 == 0 {
 				sb.WriteString("| ")
 			}
 
-			v:=b.cells[index(row, col)]
-			if v==0 {
-				sb.WriteByte(".")
+			v := b.cells[index(row, col)]
+			if v == 0 {
+				sb.WriteString(".")
 			} else {
-				sb.WriteByte('0'+v)
+				sb.WriteByte('0' + v)
 			}
 
-			if col<8{
+			if col < 8 {
 				sb.WriteByte(' ')
 			}
 		}
