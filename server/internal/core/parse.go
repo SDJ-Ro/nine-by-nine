@@ -2,6 +2,7 @@ package core
 
 import "fmt"
 
+// Parse reads an 81-character puzzle. Digits 1-9 are givens; '0' and '.' both mean empty.
 func Parse(s string) (Board, error) {
 	if len(s) != TotalCells {
 		return Board{}, fmt.Errorf("%w: want %d characters, got %d", ErrBadLength, TotalCells, len(s))
@@ -21,6 +22,7 @@ func Parse(s string) (Board, error) {
 	return b, nil
 }
 
+// Format writes the board as an 81-character string, using '0' for empty cells.
 func Format(b Board) string {
 	out := make([]byte, TotalCells)
 	for i, v := range b {
