@@ -1,8 +1,8 @@
 package core
 
 import (
-	"testing"
 	"errors"
+	"testing"
 )
 
 func TestFromHuman(t *testing.T) {

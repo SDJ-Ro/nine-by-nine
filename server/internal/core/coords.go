@@ -9,6 +9,7 @@ func FromHuman(row, col int) (int, int, error) {
 	return row - 1, col - 1, nil
 }
 
+// No validation of input i added as it is internally geenerated but it must always be between (inclusive of) 0 and 80.
 func ToHuman(i int) (row, col int) {
 	return i/Size + 1, i%Size + 1
 }
