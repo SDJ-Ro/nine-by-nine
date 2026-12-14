@@ -12,7 +12,7 @@ func FromHuman(row, col int) (int, int, error) {
 }
 
 // ToHuman converts a cell index (0 to 80) into a human row and column (1 to 9).
-// No validation of input i added as it is internally geenerated but it must always be between (inclusive of) 0 and 80.
+// No validation of input i added as it is internally generated but it must always be between (inclusive of) 0 and 80.
 func ToHuman(i int) (row, col int) {
 	return i/Size + 1, i%Size + 1
 }
