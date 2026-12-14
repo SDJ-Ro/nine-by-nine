@@ -1,6 +1,9 @@
 package core
 
-import "testing"
+import (
+	"testing"
+	"errors"
+)
 
 func TestFromHuman(t *testing.T) {
 	tests := []struct {
@@ -23,6 +26,9 @@ func TestFromHuman(t *testing.T) {
 			r, c, err := FromHuman(tt.row, tt.col)
 			if !errors.Is(err, tt.wantErr) {
 				t.Fatalf("error = %v, want %v", err, tt.wantErr)
+			}
+			if tt.wantErr == nil && (r != tt.wantR || c != tt.wantC) {
+				t.Errorf("got (%d, %d), want (%d, %d)", r, c, tt.wantR, tt.wantC)
 			}
 		})
 	}
@@ -52,7 +58,7 @@ func TestToHuman(t *testing.T) {
 
 // Every cell must survive a trip: index -> human -> 0-based -> index.
 func TestHumanRoundTrip(t *testing.T) {
-	for i := 0; i < NumCells; i++ {
+	for i := 0; i < TotalCells; i++ {
 		hr, hc := ToHuman(i)
 		r, c, err := FromHuman(hr, hc)
 		if err != nil {

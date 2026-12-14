@@ -4,7 +4,7 @@ import "fmt"
 
 func Parse(s string) (Board, error) {
 	if len(s) != TotalCells {
-		return Board{}, fmt.Errorf("%w: want %d characters, got %d", ErrBadLength, NumCells, len(s))
+		return Board{}, fmt.Errorf("%w: want %d characters, got %d", ErrBadLength, TotalCells, len(s))
 	}
 	var b Board
 	for i := 0; i < TotalCells; i++ {

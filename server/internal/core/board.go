@@ -30,7 +30,7 @@ func (b Board) Get(row, col int) (uint8, error) {
 
 func (b *Board) Set(row, col int, digit uint8) error {
 	if !inRange(row, col) {
-		return 0, fmt.Errorf("%w: (%d, %d), rows and columns run from 0 to %d", ErrOutOfRange, row, col, Size-1)
+		return fmt.Errorf("%w: (%d, %d), rows and columns run from 0 to %d", ErrOutOfRange, row, col, Size-1)
 	}
 	if digit > Size {
 		return fmt.Errorf("%w: %d, must be 0 to %d", ErrInvalidDigit, digit, Size)
