@@ -1,6 +1,7 @@
 package core
 
 import (
+	"errors"
 	"strings"
 	"testing"
 )
@@ -29,17 +30,22 @@ func TestParseDotsEqualZeros(t *testing.T) {
 }
 
 func TestParseInvalid(t *testing.T) {
-	tests := map[string]string{
-		"empty":     "",
-		"too short": sample[:80],
-		"too long":  sample + "0",
-		"letter":    "x" + sample[1:],
-		"space":     " " + sample[1:],
+	tests := []struct {
+		name  string
+		input string
+		want  error
+	}{
+		{"empty", "", ErrBadLength},
+		{"too short", sample[:80], ErrBadLength},
+		{"too long", sample + "0", ErrBadLength},
+		{"letter", "x" + sample[1:], ErrBadCharacter},
+		{"space", " " + sample[1:], ErrBadCharacter},
 	}
-	for name, input := range tests {
-		t.Run(name, func(t *testing.T) {
-			if _, err := Parse(input); err == nil {
-				t.Errorf("expected an error for %q", name)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := Parse(tt.input)
+			if !errors.Is(err, tt.want) {
+				t.Errorf("got %v, want %v", err, tt.want)
 			}
 		})
 	}

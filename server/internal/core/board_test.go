@@ -1,6 +1,9 @@
 package core
 
-import "testing"
+import (
+	"errors"
+	"testing"
+)
 
 func TestGetSet(t *testing.T) {
 	var b Board
@@ -21,17 +24,21 @@ func TestGetSet(t *testing.T) {
 
 func TestOutOfRange(t *testing.T) {
 	var b Board
-	tests := map[string]func() error{
-		"get col 9":  func() error { _, err := b.Get(0, 9); return err },
-		"get row -1": func() error { _, err := b.Get(-1, 0); return err },
-		"set row 9":  func() error { return b.Set(9, 0, 1) },
-		"set col -1": func() error { return b.Set(0, -1, 1) },
-		"set digit 10": func() error { return b.Set(0, 0, 10) },
+	tests := []struct {
+		name string
+		call func() error
+		want error
+	}{
+		{"get col 9", func() error { _, err := b.Get(0, 9); return err }, ErrOutOfRange},
+		{"get row -1", func() error { _, err := b.Get(-1, 0); return err }, ErrOutOfRange},
+		{"set row 9", func() error { return b.Set(9, 0, 1) }, ErrOutOfRange},
+		{"set col -1", func() error { return b.Set(0, -1, 1) }, ErrOutOfRange},
+		{"set digit 10", func() error { return b.Set(0, 0, 10) }, ErrInvalidDigit},
 	}
-	for name, call := range tests {
-		t.Run(name, func(t *testing.T) {
-			if err := call(); err == nil {
-				t.Error("expected an error")
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if err := tt.call(); !errors.Is(err, tt.want) {
+				t.Errorf("got %v, want %v", err, tt.want)
 			}
 		})
 	}
